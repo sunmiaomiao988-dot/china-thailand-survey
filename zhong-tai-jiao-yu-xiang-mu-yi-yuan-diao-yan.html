@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>中泰教育项目意愿调研 China–Thailand Joint Program Interest Survey</title>
+<style>
+  :root{
+    --bg:#f4f5f7;
+    --surface:#ffffff;
+    --surface-2:#eef1f6;
+    --text:#17233b;
+    --muted:#5b677d;
+    --line:#d9dee8;
+    --navy:#0f2a52;
+    --navy-2:#163a6b;
+    --gold:#c19a3a;
+    --gold-soft:#f7ecd2;
+    --selected-bg:#eef3ff;
+    --selected-border:#0f2a52;
+    --danger:#b42318;
+    --danger-bg:#fef3f2;
+    --success-bg:#ecfdf3;
+    --shadow:0 10px 30px rgba(15,42,82,.08);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1320;
+      --surface:#151e31;
+      --surface-2:#1c2942;
+      --text:#eef1f7;
+      --muted:#a7b0c2;
+      --line:#2a3852;
+      --navy:#dbe7ff;
+      --navy-2:#eaf1ff;
+      --gold:#d9b45c;
+      --gold-soft:#2a2416;
+      --selected-bg:#1d2f52;
+      --selected-border:#8db0e8;
+      --danger:#fda29b;
+      --danger-bg:#2b1715;
+      --success-bg:#0f2a1f;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  button, input, textarea, select{font:inherit}
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  @media(min-width:720px){.wrap{padding:32px 20px 64px}}
+
+  /* Header */
+  .hero{
+    background:var(--navy);
+    color:#fff;
+    border-radius:20px;
+    padding:28px 22px 24px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){
+    .hero{background:#1a2f52;color:#fff}
+  }
+  .hero::after{
+    content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;
+    border:28px solid rgba(193,154,58,.28);
+  }
+  .hero h1{
+    margin:0;font-size:28px;line-height:1.25;letter-spacing:.02em;font-weight:800;position:relative;z-index:1;
+  }
+  .hero h1 .en{display:block;font-size:17px;font-weight:600;letter-spacing:.01em;margin-top:8px;color:#e8d9a8;line-height:1.4}
+  .hero-meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+  .pill{
+    display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:13.5px;line-height:1.3;
+  }
+  .pill b{font-weight:700}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 18px;box-shadow:var(--shadow);margin-top:16px;
+  }
+  @media(min-width:720px){.card{padding:24px 24px}}
+  .card h2{margin:0 0 10px;font-size:18px;line-height:1.4;color:var(--text)}
+  .card h2 .en{font-weight:600;color:var(--muted);font-size:15.5px}
+  .zh{font-size:16.5px}
+  .en-text{font-size:15px;color:var(--muted);margin-top:6px}
+
+  /* Questions */
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  .q-card{scroll-margin-top:16px}
+  .q-card.error{border-color:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent)}
+  .q-head{margin-bottom:14px}
+  .q-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--gold-soft);color:var(--text);border:1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+    font-size:13px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;margin-bottom:10px;min-height:32px;
+  }
+  .q-title-zh{font-size:17.5px;font-weight:700;line-height:1.55}
+  .q-title-en{font-size:15px;color:var(--muted);line-height:1.55;margin-top:4px;font-weight:500}
+  .req{color:var(--danger);font-weight:700}
+  .optional-tag{font-size:13px;color:var(--muted);font-weight:600}
+
+  .options{display:grid;gap:10px}
+  .option{
+    display:flex;gap:12px;align-items:flex-start;
+    border:1.5px solid var(--line);border-radius:14px;background:var(--surface);
+    padding:14px 14px;cursor:pointer;min-height:56px;
+    transition:border-color .15s, background .15s;
+  }
+  .option:hover{border-color:var(--muted)}
+  .option:focus-within{outline:3px solid color-mix(in srgb, var(--gold) 55%, transparent);outline-offset:1px}
+  .option:has(input:checked){background:var(--selected-bg);border-color:var(--selected-border)}
+  .option input[type="radio"]{
+    width:22px;height:22px;flex:0 0 22px;margin-top:3px;accent-color:var(--navy);
+  }
+  @media (prefers-color-scheme: dark){.option input[type="radio"]{accent-color:#8db0e8}}
+  .opt-letter{font-weight:800;flex:0 0 auto}
+  .opt-body{min-width:0}
+  .opt-zh{display:block;font-size:16px;line-height:1.5;font-weight:600}
+  .opt-en{display:block;font-size:14px;line-height:1.5;color:var(--muted);margin-top:2px}
+
+  textarea{
+    width:100%;min-height:130px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;
+    padding:14px;background:var(--surface);color:var(--text);font-size:16px;line-height:1.6;
+  }
+  textarea:focus{outline:3px solid color-mix(in srgb, var(--gold) 55%, transparent);border-color:var(--gold)}
+  textarea::placeholder{color:var(--muted)}
+
+  .alert{
+    display:none;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6;margin-top:16px;
+  }
+  .alert.show{display:block}
+  .alert-error{background:var(--danger-bg);border:1px solid var(--danger);color:var(--text)}
+  .alert-error strong{color:var(--danger)}
+
+  .submit-area{margin-top:20px}
+  .submit-btn{
+    width:100%;min-height:56px;border:0;border-radius:14px;cursor:pointer;
+    background:var(--navy);color:#fff;font-size:17px;font-weight:800;letter-spacing:.02em;
+    padding:14px 18px;box-shadow:var(--shadow);
+  }
+  @media (prefers-color-scheme: dark){.submit-btn{background:#2f5aa8;color:#fff}}
+  .submit-btn:disabled{opacity:.65;cursor:not-allowed}
+  .submit-btn:active{transform:translateY(1px)}
+  .submit-note{text-align:center;color:var(--muted);font-size:13.5px;margin-top:10px;line-height:1.5}
+
+  /* Thank you */
+  .thanks{display:none;text-align:center;padding:36px 22px}
+  .thanks.show{display:block}
+  .thanks-icon{
+    width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--success-bg);
+    border:1px solid color-mix(in srgb, #12b76a 40%, transparent);
+    display:flex;align-items:center;justify-content:center;font-size:30px;color:#067647;
+  }
+  @media (prefers-color-scheme: dark){.thanks-icon{color:#6ce9a6}}
+  .thanks h2{font-size:22px;margin:0 0 8px}
+  .thanks p{margin:6px 0}
+  .thanks .en{color:var(--muted);font-size:15px}
+
+  .footer-note{margin-top:18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;padding:0 8px}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Form view ===== -->
+  <div id="formView">
+    <header class="hero">
+      <h1>中泰教育项目意愿调研<span class="en">China–Thailand Joint Program Interest Survey</span></h1>
+      <div class="hero-meta">
+        <span class="pill"><b>6 个问题</b>&nbsp;· 6 Questions</span>
+        <span class="pill">约 3—5 分钟 · About 3–5 minutes</span>
+        <span class="pill">免登录填写 · No sign-in required</span>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="about-h">
+      <h2 id="about-h">项目简介 <span class="en">About the Programs</span></h2>
+      <p class="zh" style="margin:0">本次调研涉及两类拟议项目：本科2+2联合培养项目（先在泰国学习约2年，再赴中国高校学习约2年）和泰国暑期研学项目（约3个月，结合中文学习与文化体验）。</p>
+      <p class="en-text" style="margin-bottom:0">This survey covers two proposed programs: a 2+2 undergraduate program (approximately two years in Thailand followed by approximately two years at a university or college in China) and a summer study program in Thailand (approximately three months, combining Chinese language study with cultural experiences).</p>
+    </section>
+
+    <section class="card" aria-labelledby="inst-h">
+      <h2 id="inst-h">填写说明 <span class="en">Instructions</span></h2>
+      <p class="zh" style="margin:0">本问卷共6个问题，预计需要3—5分钟。请根据您的实际情况作答。除特别说明外，请选择最符合您情况的选项。</p>
+      <p class="en-text" style="margin-bottom:0">This survey contains six questions and takes approximately 3–5 minutes to complete. Please answer based on your actual situation. Unless otherwise stated, select the option that best describes you.</p>
+    </section>
+
+    <form id="surveyForm" novalidate>
+      <!-- Q1 -->
+      <section class="card q-card" id="card-q1">
+        <fieldset>
+          <legend class="hidden">问题一 Question 1</legend>
+          <div class="q-head">
+            <span class="q-num">问题一 · QUESTION 1</span>
+            <div class="q-title-zh">您目前的学习情况（单选）<span class="req" aria-hidden="true"> *</span></div>
+            <div class="q-title-en">Current Study Status (Select one)</div>
+          </div>
+          <div class="options" role="radiogroup" aria-label="Question 1">
+            <label class="option"><input type="radio" name="q1" value="A. 已在中国高校学习 / I am currently studying at a university or college in China."><span class="opt-letter">A.</span><span class="opt-body"><span class="opt-zh">已在中国高校学习</span><span class="opt-en">I am currently studying at a university or college in China.</span></span></label>
+            <label class="option"><input type="radio" name="q1" value="B. 正在申请中国高校，尚未获得录取 / I am applying to universities or colleges in China but have not yet received an admission offer."><span class="opt-letter">B.</span><span class="opt-body"><span class="opt-zh">正在申请中国高校，尚未获得录取</span><span class="opt-en">I am applying to universities or colleges in China but have not yet received an admission offer.</span></span></label>
+            <label class="option"><input type="radio" name="q1" value="C. 计划未来赴中国留学，但尚未开始申请 / I plan to study in China but have not started applying yet."><span class="opt-letter">C.</span><span class="opt-body"><span class="opt-zh">计划未来赴中国留学，但尚未开始申请</span><span class="opt-en">I plan to study in China but have not started applying yet.</span></span></label>
+            <label class="option"><input type="radio" name="q1" value="D. 其他 / Other"><span class="opt-letter">D.</span><span class="opt-body"><span class="opt-zh">其他</span><span class="opt-en">Other</span></span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Q2 -->
+      <section class="card q-card" id="card-q2">
+        <fieldset>
+          <legend class="hidden">问题二 Question 2</legend>
+          <div class="q-head">
+            <span class="q-num">问题二 · QUESTION 2</span>
+            <div class="q-title-zh">如果在6月至9月期间开展为期约3个月、结合中文语言学习与文化体验的泰国暑期研学项目，您是否愿意参加？（单选）<span class="req" aria-hidden="true"> *</span></div>
+            <div class="q-title-en">If a summer study program in Thailand lasting approximately three months were offered between June and September and combined Chinese language study with cultural experiences, would you be willing to participate? (Select one)</div>
+          </div>
+          <div class="options" role="radiogroup" aria-label="Question 2">
+            <label class="option"><input type="radio" name="q2" value="A. 愿意参加 / Yes, I would."><span class="opt-letter">A.</span><span class="opt-body"><span class="opt-zh">愿意参加</span><span class="opt-en">Yes, I would.</span></span></label>
+            <label class="option"><input type="radio" name="q2" value="B. 不愿意参加 / No, I would not."><span class="opt-letter">B.</span><span class="opt-body"><span class="opt-zh">不愿意参加</span><span class="opt-en">No, I would not.</span></span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Q3 -->
+      <section class="card q-card" id="card-q3">
+        <fieldset>
+          <legend class="hidden">问题三 Question 3</legend>
+          <div class="q-head">
+            <span class="q-num">问题三 · QUESTION 3</span>
+            <div class="q-title-zh">对于上述泰国暑期研学项目，您的学费预算是多少（不含住宿费、机票、签证费和生活费等）？（单选）<span class="req" aria-hidden="true"> *</span></div>
+            <div class="q-title-en">What is your tuition budget for the summer study program in Thailand (excluding accommodation, airfare, visa fees, living expenses, and other related costs)? (Select one)</div>
+          </div>
+          <div class="options" role="radiogroup" aria-label="Question 3">
+            <label class="option"><input type="radio" name="q3" value="A. 人民币2,000元及以下 / RMB 2,000 or below"><span class="opt-letter">A.</span><span class="opt-body"><span class="opt-zh">人民币2,000元及以下</span><span class="opt-en">RMB 2,000 or below</span></span></label>
+            <label class="option"><input type="radio" name="q3" value="B. 人民币2,001—2,500元 / RMB 2,001–2,500"><span class="opt-letter">B.</span><span class="opt-body"><span class="opt-zh">人民币2,001—2,500元</span><span class="opt-en">RMB 2,001–2,500</span></span></label>
+            <label class="option"><input type="radio" name="q3" value="C. 人民币2,501—3,000元 / RMB 2,501–3,000"><span class="opt-letter">C.</span><span class="opt-body"><span class="opt-zh">人民币2,501—3,000元</span><span class="opt-en">RMB 2,501–3,000</span></span></label>
+            <label class="option"><input type="radio" name="q3" value="D. 人民币3,001—3,500元 / RMB 3,001–3,500"><span class="opt-letter">D.</span><span class="opt-body"><span class="opt-zh">人民币3,001—3,500元</span><span class="opt-en">RMB 3,001–3,500</span></span></label>
+            <label class="option"><input type="radio" name="q3" value="E. 人民币3,501—4,000元 / RMB 3,501–4,000"><span class="opt-letter">E.</span><span class="opt-body"><span class="opt-zh">人民币3,501—4,000元</span><span class="opt-en">RMB 3,501–4,000</span></span></label>
+            <label class="option"><input type="radio" name="q3" value="F. 超过人民币4,000元 / Over RMB 4,000"><span class="opt-letter">F.</span><span class="opt-body"><span class="opt-zh">超过人民币4,000元</span><span class="opt-en">Over RMB 4,000</span></span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Q4 -->
+      <section class="card q-card" id="card-q4">
+        <fieldset>
+          <legend class="hidden">问题四 Question 4</legend>
+          <div class="q-head">
+            <span class="q-num">问题四 · QUESTION 4</span>
+            <div class="q-title-zh">您是否愿意采用先在泰国学习约2年，再赴中国高校学习约2年的本科2+2培养模式？（单选）<span class="req" aria-hidden="true"> *</span></div>
+            <div class="q-title-en">Would you be willing to join a 2+2 undergraduate program in which you would study in Thailand for approximately two years and then at a university or college in China for approximately two years? (Select one)</div>
+          </div>
+          <div class="options" role="radiogroup" aria-label="Question 4">
+            <label class="option"><input type="radio" name="q4" value="A. 愿意接受 / Yes, I would."><span class="opt-letter">A.</span><span class="opt-body"><span class="opt-zh">愿意接受</span><span class="opt-en">Yes, I would.</span></span></label>
+            <label class="option"><input type="radio" name="q4" value="B. 愿意考虑，但需要了解更多项目细节 / I would consider it, but I would like to know more about the program."><span class="opt-letter">B.</span><span class="opt-body"><span class="opt-zh">愿意考虑，但需要了解更多项目细节</span><span class="opt-en">I would consider it, but I would like to know more about the program.</span></span></label>
+            <label class="option"><input type="radio" name="q4" value="C. 不太愿意，更希望直接赴中国学习 / I would be less willing to join the program and would prefer to go directly to China for my studies."><span class="opt-letter">C.</span><span class="opt-body"><span class="opt-zh">不太愿意，更希望直接赴中国学习</span><span class="opt-en">I would be less willing to join the program and would prefer to go directly to China for my studies.</span></span></label>
+            <label class="option"><input type="radio" name="q4" value="D. 不愿意参加 / No, I would not."><span class="opt-letter">D.</span><span class="opt-body"><span class="opt-zh">不愿意参加</span><span class="opt-en">No, I would not.</span></span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Q5 -->
+      <section class="card q-card" id="card-q5">
+        <fieldset>
+          <legend class="hidden">问题五 Question 5</legend>
+          <div class="q-head">
+            <span class="q-num">问题五 · QUESTION 5</span>
+            <div class="q-title-zh">若本科2+2联合培养项目（含泰国及中国两个阶段）每年学费为人民币12,000—13,000元（不含住宿费、机票、签证费和生活费等），该费用是否在您的预算内？（单选）<span class="req" aria-hidden="true"> *</span></div>
+            <div class="q-title-en">If the annual tuition for the entire 2+2 undergraduate program (covering both the Thailand and China stages) were RMB 12,000–13,000 (excluding accommodation, airfare, visa fees, living expenses, and other related costs), would it be within your budget? (Select one)</div>
+          </div>
+          <div class="options" role="radiogroup" aria-label="Question 5">
+            <label class="option"><input type="radio" name="q5" value="A. 在预算内，可以接受 / Yes, it is within my budget and acceptable to me."><span class="opt-letter">A.</span><span class="opt-body"><span class="opt-zh">在预算内，可以接受</span><span class="opt-en">Yes, it is within my budget and acceptable to me.</span></span></label>
+            <label class="option"><input type="radio" name="q5" value="B. 略高，但可考虑 / Slightly above my budget, but I would consider it."><span class="opt-letter">B.</span><span class="opt-body"><span class="opt-zh">略高，但可考虑</span><span class="opt-en">Slightly above my budget, but I would consider it.</span></span></label>
+            <label class="option"><input type="radio" name="q5" value="C. 超出预算，无法承担 / Beyond my budget; I could not afford it."><span class="opt-letter">C.</span><span class="opt-body"><span class="opt-zh">超出预算，无法承担</span><span class="opt-en">Beyond my budget; I could not afford it.</span></span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Q6 -->
+      <section class="card q-card" id="card-q6">
+        <div class="q-head">
+          <span class="q-num">问题六 · QUESTION 6</span>
+          <div class="q-title-zh">关于上述项目，您还有其他问题、疑虑或希望进一步了解的内容吗？欢迎填写（选填）。</div>
+          <div class="q-title-en">Do you have any other questions or concerns, or anything else you would like to know about these programs? Please feel free to write below. (Optional)</div>
+        </div>
+        <label class="hidden" for="q6">问题六 Question 6</label>
+        <textarea id="q6" name="q6" placeholder="请在此填写 / Please write here…"></textarea>
+      </section>
+
+      <div class="alert alert-error" id="formAlert" role="alert" aria-live="polite"></div>
+
+      <div class="submit-area">
+        <button type="submit" class="submit-btn" id="submitBtn">提交问卷 · Submit</button>
+        <p class="submit-note">提交后，答卷将汇总发送至项目邮箱。<br>After you submit, your answers will be sent to the program team by email.</p>
+      </div>
+    </form>
+
+    <p class="footer-note">本问卷不收集姓名、电话或邮箱等个人信息。<br>This survey does not collect your name, phone number, or email address.</p>
+  </div>
+
+  <!-- ===== Thank-you view ===== -->
+  <div id="thanksView" class="card thanks" role="status">
+    <div class="thanks-icon" aria-hidden="true">✓</div>
+    <h2>提交成功</h2>
+    <p>感谢您的参与！您的意见将帮助我们进一步完善项目方案。</p>
+    <p class="en"><strong>Submitted successfully.</strong><br>Thank you for your participation. Your feedback will help us further develop these programs.</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('surveyForm');
+  var alertBox = document.getElementById('formAlert');
+  var submitBtn = document.getElementById('submitBtn');
+  var formView = document.getElementById('formView');
+  var thanksView = document.getElementById('thanksView');
+
+  var required = ['q1','q2','q3','q4','q5'];
+  var labels = {
+    q1: '问题一 / Question 1',
+    q2: '问题二 / Question 2',
+    q3: '问题三 / Question 3',
+    q4: '问题四 / Question 4',
+    q5: '问题五 / Question 5'
+  };
+  var fieldNames = {
+    q1: '问题一 您目前的学习情况 / Q1 Current Study Status',
+    q2: '问题二 是否愿意参加泰国暑期研学项目 / Q2 Willing to join the summer study program in Thailand',
+    q3: '问题三 暑期研学项目学费预算 / Q3 Tuition budget for the summer study program',
+    q4: '问题四 是否愿意采用本科2+2培养模式 / Q4 Willing to join the 2+2 undergraduate program',
+    q5: '问题五 2+2项目每年学费12,000—13,000元是否在预算内 / Q5 Is RMB 12,000–13,000 per year within budget',
+    q6: '问题六 其他问题、疑虑或希望了解的内容（选填） / Q6 Other questions or concerns (Optional)'
+  };
+
+  function getValue(name){
+    var el = form.querySelector('input[name="'+name+'"]:checked');
+    return el ? el.value : '';
+  }
+  function clearErrors(){
+    required.forEach(function(n){
+      var c = document.getElementById('card-'+n);
+      if(c) c.classList.remove('error');
+    });
+    alertBox.className = 'alert alert-error';
+    alertBox.innerHTML = '';
+  }
+  // Clear error highlight as soon as a question is answered
+  form.addEventListener('change', function(e){
+    var name = e.target && e.target.name;
+    if(name && required.indexOf(name) !== -1){
+      var c = document.getElementById('card-'+name);
+      if(c) c.classList.remove('error');
+    }
+  });
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    clearErrors();
+    var missing = [];
+    required.forEach(function(n){ if(!getValue(n)) missing.push(n); });
+    if(missing.length){
+      missing.forEach(function(n){
+        var c = document.getElementById('card-'+n);
+        if(c) c.classList.add('error');
+      });
+      var list = missing.map(function(n){ return labels[n]; }).join('、');
+      alertBox.innerHTML = '<strong>还有必答题未完成：</strong>' + list + '。请完成后再提交。<br><strong>Required questions not yet answered:</strong> ' + missing.map(function(n){ return 'Question ' + n.slice(1); }).join(', ') + '. Please complete them before submitting.';
+      alertBox.classList.add('show');
+      var first = document.getElementById('card-'+missing[0]);
+      if(first) first.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+
+    submitBtn.disabled = true;
+    var originalText = submitBtn.textContent;
+    submitBtn.textContent = '正在提交… · Submitting…';
+
+    var payload = {
+      _subject: '中泰教育项目意愿调研-新答卷',
+      _template: 'table',
+      _captcha: 'false'
+    };
+    required.forEach(function(n){ payload[fieldNames[n]] = getValue(n); });
+    var q6 = document.getElementById('q6').value.trim();
+    payload[fieldNames.q6] = q6 ? q6 : '（未填写 / Not filled in）';
+
+    fetch('https://formsubmit.co/ajax/rydxedu@163.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json().catch(function(){ return {}; });
+    }).then(function(){
+      formView.classList.add('hidden');
+      thanksView.classList.add('show');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }).catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+      alertBox.innerHTML = '<strong>提交未成功，请检查网络后重试。</strong><br><strong>Submission failed.</strong> Please check your connection and try again.';
+      alertBox.classList.add('show');
+      alertBox.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
