@@ -393,22 +393,23 @@
     submitBtn.textContent = '正在提交… · Submitting…';
 
     var payload = {
-      _subject: '中泰教育项目意愿调研-新答卷',
-      _template: 'table',
-      _captcha: 'false'
+      access_key: 'a4294706-8e97-4483-a453-d7fdff3e7cdc',
+      subject: '中泰教育项目意愿调研-新答卷',
+      from_name: 'China-Thailand Survey'
     };
     required.forEach(function(n){ payload[fieldNames[n]] = getValue(n); });
     var q6 = document.getElementById('q6').value.trim();
     payload[fieldNames.q6] = q6 ? q6 : '（未填写 / Not filled in）';
 
-    fetch('https://formsubmit.co/ajax/rydxedu@163.com', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function(res){
       if(!res.ok) throw new Error('HTTP ' + res.status);
       return res.json().catch(function(){ return {}; });
-    }).then(function(){
+    }).then(function(data){
+      if(!data || data.success !== true) throw new Error('Submission failed');
       formView.classList.add('hidden');
       thanksView.classList.add('show');
       window.scrollTo({top:0, behavior:'smooth'});
